@@ -16,7 +16,7 @@ app = FastAPI(
 # ---------------------------------------------------------
 # 1. Carga única de datos al iniciar la API
 # ---------------------------------------------------------
-RUTA_CATALOGO = "\\datos\\catalogo_unificado.csv"
+RUTA_CATALOGO = "/datos/catalogo_unificado.csv"
 catalogo = pd.read_csv(RUTA_CATALOGO)
 
 
