@@ -57,7 +57,7 @@ API_PP2/
 ### Levantar la API:
 * .\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
 ### Probar en el navegador:
-* Abrir http://127.0.0.1:8000/docs.
+* Abrir http://127.0.0.1:8000/docs
 
 ## Endpoints y ejemplos de consulta
 * GET /cantidad_filmaciones_mes/{mes} — Cantidad de títulos incorporados al catálogo según date_added en el mes indicado.
@@ -73,3 +73,18 @@ API_PP2/
 * GET /get_director/{nombre_director} — Busca coincidencias exactas en dirección (director), calcula el score promedio y detalla los títulos dirigidos.
 
 * GET /recomendacion/{titulo} — Devuelve 5 títulos similares según contenido (TF-IDF + similitud del coseno), excluyendo el título consultado y devolviendo 404 si no se encuentra.
+
+## Decisiones tomadas y limitaciones conocidas
+* *Identificadores únicos:* se antepuso un prefijo por plataforma para evitar colisiones de show_id entre catálogos.
+
+* *Corrección en Hulu:* se reubicaron valores de duración que aparecían desplazados en rating cuando duration estaba vacío.
+
+* *Duplicados de valoraciones:* se depuraron valoraciones repetidas por (userId, movieId) conservando la más reciente según timestamp y se cargó en la API únicamente la tabla agregada por título.
+
+* *Umbral en votos_titulo:* se fijó en 100 valoraciones a partir del análisis de distribución y dispersión frente al azar observado en el EDA.
+
+* *Búsqueda de títulos y enriquecimiento de respuestas:* se normalizaron mayúsculas, tildes y puntuación, agregando búsqueda flexible cuando no hay coincidencia exacta, incluyendo plataforma y géneros en las respuestas por título.
+
+* *Optimización de memoria para Render:* se calcula la similitud del coseno únicamente entre el título consultado y el resto sobre la matriz dispersa TF-IDF, evitando la matriz completa para no superar la memoria del plan gratuito.
+
+* *Limitaciones de los datos fuente:* existen valores faltantes importantes en ciertas columnas según la plataforma (por ejemplo, date_added en Amazon Prime o cast/director en Hulu), lo que condiciona consultas específicas sobre esos campos.
