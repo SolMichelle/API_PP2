@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import linear_kernel
+from pathlib import Path
 
 # Inicializar la aplicación FastAPI
 app = FastAPI(
@@ -16,7 +17,9 @@ app = FastAPI(
 # ---------------------------------------------------------
 # 1. Carga única de datos al iniciar la API
 # ---------------------------------------------------------
-RUTA_CATALOGO = "/datos/catalogo_unificado.csv"
+
+BASE_DIR = Path(__file__).resolve().parent
+RUTA_CATALOGO = BASE_DIR / "datos" / "catalogo_unificado.csv"
 catalogo = pd.read_csv(RUTA_CATALOGO)
 
 
