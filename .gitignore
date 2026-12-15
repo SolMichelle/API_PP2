@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Entornos virtuales y caché de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Archivos del sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Ignorar CSV grandes por defecto, pero permitir el catálogo procesado liviano
+*.csv
+!datos/catalogo_unificado.csv
